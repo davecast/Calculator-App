@@ -1,11 +1,13 @@
 import { globalStyles } from '@/styles/global-styles';
 import React from 'react';
-import { Pressable, Text } from 'react-native';
+import { Pressable, Text, TextStyle, ViewStyle } from 'react-native';
 
 interface ThemeButtonProps {
   label: string;
   type?: 'primary' | 'secondary' | 'tertiary';
   onPress?: () => void;
+  customStyle?: ViewStyle;
+  customTextStyle?: TextStyle;
 }
 
 const { 
@@ -31,10 +33,24 @@ const buttonTextStyleMap = {
   tertiary: buttonTextTertiary,
 } as const;
 
-const ThemeButton = ({ label, type = 'primary', onPress }: ThemeButtonProps) => {
+const ThemeButton = ({ 
+  label, 
+  type = 'primary', 
+  onPress, 
+  customStyle, 
+  customTextStyle 
+}: ThemeButtonProps) => {
   return (
-    <Pressable style={[button, buttonStyleMap[type]]} onPress={onPress}>
-      <Text style={[buttonText, buttonTextStyleMap[type]]}>{label}</Text>
+    <Pressable style={({ pressed }) => {
+      const baseStyles = customStyle ? [customStyle, buttonStyleMap[type]] : [button, buttonStyleMap[type]];
+      return [...baseStyles, pressed && { opacity: 0.7 }]
+    }} onPress={onPress}>
+      <Text style={[
+        customTextStyle || buttonText, 
+        buttonTextStyleMap[type]
+      ]}>
+        {label}
+      </Text>
     </Pressable>
   )
 }
