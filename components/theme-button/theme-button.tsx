@@ -1,4 +1,5 @@
 import { globalStyles } from '@/styles/global-styles';
+import * as Haptics from 'expo-haptics';
 import React from 'react';
 import { Pressable, Text, TextStyle, ViewStyle } from 'react-native';
 
@@ -44,7 +45,12 @@ const ThemeButton = ({
     <Pressable style={({ pressed }) => {
       const baseStyles = customStyle ? [customStyle, buttonStyleMap[type]] : [button, buttonStyleMap[type]];
       return [...baseStyles, pressed && { opacity: 0.7 }]
-    }} onPress={onPress}>
+    }} onPress={() => {
+      if (onPress) {
+        onPress()
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Soft)
+      }
+    }}>
       <Text style={[
         customTextStyle || buttonText, 
         buttonTextStyleMap[type]
