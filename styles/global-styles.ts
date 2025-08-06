@@ -1,5 +1,7 @@
 import { Colors } from "@/constants/Colors";
-import { StyleSheet } from "react-native";
+import { Dimensions, StyleSheet } from "react-native";
+
+const { width: screenWidth } = Dimensions.get('window');
 
 export const globalStyles = StyleSheet.create({
   container: {
@@ -9,8 +11,11 @@ export const globalStyles = StyleSheet.create({
   calculatorContainer: {
     flex: 1,
     justifyContent: 'flex-end',
-    padding: 10,
+    padding: 20,
     paddingBottom: 40,
+  },
+  calculatorPrompt: {
+    marginBottom: 40,
   },
   mainText: {
     color: Colors.light.textPrimary,
@@ -25,24 +30,40 @@ export const globalStyles = StyleSheet.create({
     textAlign: 'right',
     fontWeight: '300',
   },
+  buttonsContainer: {
+    paddingHorizontal: 10,
+  },
+  buttonRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 18,
+    paddingHorizontal: 5,
+  },
   row: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
     justifyContent: 'center',
     marginBottom: 18,
-    paddingHorizontal: 10
   },
   button: {
-    height: 80,
-    width: 80,
-    flexBasis: '25%',
-    flexShrink: 0,
-    flexGrow: 0,
+    height: Math.min((screenWidth - 60) / 4, 80),
+    width: Math.min((screenWidth - 60) / 4, 80),
     backgroundColor: Colors.light.darkGrey,
-    borderRadius: 100,
+    borderRadius: Math.min((screenWidth - 60) / 8, 40),
     justifyContent: 'center',
     alignItems: 'center',
-    marginHorizontal: 10,
+    marginHorizontal: 5,
+    opacity: 1,
+  },
+  responsiveButton: {
+    height: (screenWidth - 80) / 4,
+    width: (screenWidth - 80) / 4,
+    backgroundColor: Colors.light.darkGrey,
+    borderRadius: (screenWidth - 80) / 8,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginHorizontal: 5,
+    marginVertical: 5,
+    opacity: 1,
   },
   buttonText: {
     textAlign: 'center',
